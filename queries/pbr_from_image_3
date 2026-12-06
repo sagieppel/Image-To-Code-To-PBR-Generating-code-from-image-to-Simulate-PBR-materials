@@ -1,0 +1,62 @@
+You are given an image of a texture. Write a Python script that procedurally generates this texture as a PBR (Physically Based Rendering) material, replicating the visual appearance and material properties as closely as possible.
+Requirements
+
+Function signature
+python
+
+def generate_PBR(size=512):
+    ...
+
+The function must return a dictionary of PBR maps, including at least 3 of the following (where physically appropriate for the material):
+
+    color (albedo / base color, RGB, H×W×3)
+
+    height (H×W, grayscale)
+
+    normal (H×W×3, tangent-space normal map)
+
+    roughness (H×W, grayscale)
+
+    metallic (H×W, grayscale)
+
+    transmission (H×W, grayscale)
+
+    ao / emission / others if relevant
+
+All maps must be NumPy arrays of shape (size, size) or (size, size, C) with values normalized to [0, 1] (or [-1, 1] for normals, then remapped to [0, 1] for encoding).
+
+Dependencies
+
+    Use only reliable, widely-installed packages: numpy, scipy, PIL (Pillow), scikit-image, and standard library.
+
+    Do not use exotic, unmaintained, or hard-to-install packages.
+
+    Do not load external assets or make network calls — the texture must be generated purely from code.
+
+Code quality
+
+    Deterministic output (seed any randomness).
+
+    Tileable/seamless where feasible (use periodic noise or wrap-around operations).
+
+    Well-commented, self-contained, and immediately runnable with python script.py — include a __main__ block that calls generate_PBR() and saves each map as a PNG.
+
+    No placeholder text, no # TODO, no unfilled stubs.
+
+Analysis step (before coding)
+
+    Describe the input texture: material type (e.g., wood, metal, fabric, stone, ceramic), dominant colors, pattern structure, scale, anisotropy, gloss level, surface relief.
+
+    Identify which PBR channels are meaningful for this material and how each should be derived procedurally.
+
+Output format
+
+Return a single JSON object (no markdown fences, no extra prose) with exactly two fields:
+json
+
+{
+  "code": "<complete, runnable Python script as a single JSON-escaped string>",
+  "notes": "<concise explanation of the material analysis, procedural approach, noise functions used, how each PBR map was derived, and any limitations or assumptions>"
+}
+
+The code field must contain the raw script text only — no triple backticks, no surrounding explanations — so it can be written directly to a .py file and executed as-is.

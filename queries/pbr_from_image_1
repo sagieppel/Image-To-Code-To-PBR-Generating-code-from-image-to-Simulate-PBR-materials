@@ -1,0 +1,69 @@
+
+You are given an input image depicting a material or texture. Your task is to develop a Python script that procedurally reconstructs the material as a physically based rendering (PBR) material.
+
+### 1. Objective
+
+Analyze the input image and reproduce its visual appearance and physical material properties as accurately as possible.
+
+The generated material should capture not only the visible color and texture patterns but also the underlying surface characteristics, including:
+- Surface geometry and height variations.
+- Roughness and glossiness.
+- Metallic properties.
+- Transparency and light transmission.
+- Surface normals and fine-scale details.
+
+Prioritize visual fidelity to the input image over unnecessary complexity.
+
+### 2. PBR Maps
+
+The script must generate at least **three or more distinct PBR texture maps**, with the following names:
+
+- **BaseColor**, **Height**,**Roughness**, **Normal** , **Metallic**, **Transmission** , **AmbientOcclusion** , **EmissionColor**, **EmissionStrength**
+
+Select the maps and their spatial characteristics based on the physical properties of the material. Do not generate arbitrary maps that contradict the material's appearance.
+
+### 3. Implementation Requirements
+
+The output must be a self-contained Python script implementing the following function:
+
+`generate_PBR(outdir,size=512)`
+
+Requirements:
+- The function should generate at least 3 different PBR maps save them into outdir as .png files.
+- All maps must have consistent dimensions (`size × size`).
+- RGB and normal maps should use three channels; scalar maps should use a single channel.
+- You may use only trustworthy, established Python libraries. Avoid obscure, unreliable, or unnecessary imports.
+- The code should be a stand alone and not rely on exterenal files or download  any files or use online resources.
+- Make sure different maps match dont just generate unrelated maps for each property, for example if you want region to be transparent make sure the roughness map for this region is 0.
+
+### 4. Visual and Physical Accuracy
+
+Carefully examine the input image (texture) before deciding how to generate the maps.
+
+Consider:
+- Characteristic patterns, shapes, and spatial distributions.
+- Fine-scale versus large-scale texture features.
+- Color variation and local contrast.
+- Surface irregularities and imperfections.
+- Whether the material is opaque, transparent, metallic, glossy, rough, porous, or reflective.
+- Whether the texture contains repeating, directional, stochastic, or hierarchical patterns.
+
+Use appropriate procedural techniques, mathematical functions, noise models, filtering, and image-processing operations to reproduce these characteristics.
+
+Avoid simply converting the input image into grayscale and using it as a height map. Infer plausible surface properties and generate mutually consistent PBR maps.
+
+### 5. Output Format
+
+Your entire response must be a valid JSON object containing exactly two fields:
+
+{
+  "code": "Complete, executable Python script implementing generate_PBR(size=512).",
+  "notes": "Brief explanation of the reconstruction approach, procedural techniques, generated maps, and relevant implementation decisions."
+}
+
+**Strict output requirements:**
+- Return valid JSON only. No Markdown, code fences, introductory text, or additional fields.
+- The `code` field must contain the complete Python script as a JSON-escaped string.
+- The Python code must be ready to execute without additional editing.
+- Do not include explanations, comments, or annotations outside the JSON object.
+- Ensure that the JSON is syntactically valid and can be parsed directly using a standard JSON parser.

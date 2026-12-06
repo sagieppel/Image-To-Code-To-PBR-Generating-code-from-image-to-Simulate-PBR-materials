@@ -1,0 +1,55 @@
+You are given an image, write a code that replicate the system in the image and produce a simulated image of the same thing.
+ Don't try to copy the image, try to identify the mechanism/process/generative rules that created it and replicate it.
+The code can be non-deterministic if needed.
+The image  emerges from multiple systems or layers interacting, try to capture the systems at different layers as well as their interactions.
+ You can use standard simulation and models but make sure they are tuned to the input image and are combined to capture the systems that appear in the image.
+
+To keep the code running in reasonable time you are allowed to use toy models and approximation instead of accurately simulating the exact system, but your goal is to capture the core mechanism/rules of the system and not just replicating visual appearance.
+
+If possible try to make the resulting PBR seamless (by using periodic boundaries).
+
+
+The script must generate at least **three or more distinct PBR texture maps**, with the following names:
+
+- **BaseColor**, **Height**,**Roughness**, **Normal** , **Metallic**, **Transmission** , **AmbientOcclusion** , **EmissionColor**, **EmissionStrength**
+
+Select the maps and their spatial characteristics based on the physical properties of the material. Do not generate arbitrary maps that contradict the material's appearance.
+
+### 3. Implementation Requirements
+
+The output must be a self-contained Python script implementing the following function:
+
+`generate_PBR(outdir,size=512,parameters=None)`
+
+Requirements:
+
+- The function should generate at least 3 different PBR maps save them into outdir as .png files.
+- All maps must have consistent dimensions (`size × size`).
+- All map should be consistant with each other (for example height and normals)
+- RGB and normal maps should use three channels; scalar maps should use a single channel.
+- You may use only trustworthy, established Python libraries. Avoid obscure, unreliable, or unnecessary imports.
+- The code should be a stand alone and not rely on exterenal files or download  any files or use online resources.
+- Make sure different maps match dont just generate unrelated maps for each property, for example if you want region to be transparent make sure the roughness map for this region is 0.
+- if the model have parameters that need to be set use parameters (dictionary), however if parameters=None set default or random value
+- When possible it preferable the function will produce different results for each run
+- The function should model the system in multiple interacting layers/system with
+- The function should simulate mechanism/rules from the system emerge and not simply try to copy the image appearance
+- The function should try to replicate the unique system in the image and not just find standart related model and implement it.
+- The function should time reasonable time (less then 5 min per image)
+- Within the above constraint try to make the PBR material complex and interesting
+
+Your entire response must be a valid JSON object containing exactly two fields:
+
+{
+  "code": "Complete, executable Python script implementing generate_PBR(size=512).",
+  "deterministic": True/False is the function deteriministic or will it produce different results in each run
+  "seamless": True/False is the PBR maps seamless/tilable
+  "notes": "Brief explanation of the reconstruction approach, procedural techniques, generated maps, and relevant implementation decisions."
+}
+
+**Strict output requirements:**
+- Return valid JSON only. No Markdown, code fences, introductory text, or additional fields.
+- The `code` field must contain the complete Python script as a JSON-escaped string.
+- The Python code must be ready to execute without additional editing.
+- Do not include explanations, comments, or annotations outside the JSON object.
+- Ensure that the JSON is syntactically valid and can be parsed directly using a standard JSON parser.

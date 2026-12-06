@@ -1,0 +1,9 @@
+You are given an image of a texture, write code that generate this texture as PBR material.
+The code should replicate the material appearence and property as best possible, and should produce 3 or more PBR maps:
+{color,height, roughness, transmission, normal, metalic...}. The code should come as python script with function generate_PBR(size=512):,
+you are allow to use only trustable/reliable imports.
+Your output should come as a json file with two fields:
+{
+"code":"Code ready to  run with no extra marking that will prevent it from being compile as is"
+"notes":"notes regarding the approach/implemenation
+}
